@@ -12,5 +12,8 @@
   },
   "modelAssignment": "default",
   "promptForModels": false,
-  "mergeOnCleanup": true
+  "mergeOnCleanup": false,
+  "systemPromptStablePrefix": true,
+  "systemPromptTeamState": "full",
+  "timeoutMs": 0
 }

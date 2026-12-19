@@ -91,6 +91,44 @@ changed-file set.
 - **rev 5** (2026-12-19, smoke run + armada port): the shell fix above, and
   sweep mode — area slicing + the known-fixed ledger ported from qa-armada
   (whose script-lane mechanism was retired with the skill the same day).
+- **rev 6** (2026-12-19, after full source-level equivalence review of Council
+  + Ensemble by all four seats): **vendored Council's gate core verbatim**
+  (`scripts/council_core.py`, MIT, commit e254e9c: digest, git, snapshot,
+  validate_review, check_approval, previous_record, REVIEW_SCHEMA/SEVERITIES)
+  with `scripts/gate.py` CLI (snapshot/verify/validate/approve/check) + 17
+  contract tests + CI; **sandboxed formal reviewer lane** `scripts/oc_review.py`
+  (bwrap read-only repo + isolated XDG + locked-down profile + `opencode
+  --standalone run --format json`, served-model/session check, pre/post
+  snapshot equality — live-smoke passed 12.1s); **two-tier reviewers**
+  (`strict-reviewer` mechanically read-only for binding passes; shell-capable
+  `reviewer` + gate backstop for routine loops); plan as a file with approval
+  bound to plan SHA-256; Council verdict schema (high/medium/low only, no
+  `critical` loophole, `BLOCKED` for artifacts); failure semantics; sweep
+  non-author fix review; blind A/B tie-break; log verdicts on receipt;
+  config truth fixes (pinned plugin 0.23.0, `systemPromptStablePrefix: true`,
+  `timeoutMs: 0`, `mergeOnCleanup: false`); role change: **GLM 5.4 is the
+  fresh cold third-vendor final inspector on high-stakes builds**, pair split
+  → GLM rules, if GLM inspected a builder-vs-inspector split goes to the human
+  (K3.1 advisory only, never the split adjudicator). The equivalence review
+  verdict as-installed was WITHHELD (near-equivalent rules, lacking
+  enforcement); after rev 6: **equivalent for formal/binding reviews routed
+  through gate + sandboxed lane, near-equivalent overall** — residuals:
+  routine in-process shell writes are detective-only, lead still invokes
+  gates, no V2 watchdog, model-quality equivalence unproven until the
+  planted-defect scenarios in `references/eval-scenarios.md` are run.
+
+## Equivalence review (2026-12-19)
+
+All four seats read the actual Council + Ensemble source and ran Council's
+suite on this machine (157 tests OK, 1 skipped). Per-mechanism verdicts as
+installed: snapshot/plan-SHA/schema/session = rule present, mechanism lacking
+until rev 6; write confinement = genuinely lacking preventively; host proof /
+test validity / blind A-B framing = equivalent or near; validation harness/CI
+= genuinely lacking until rev 6. After rev 6 (P0–P2): formal lane equivalent;
+overall near-equivalent. The team rejected an `opencode` provider adapter for
+Council's runner.py (provider-keyed role logic, no schema flag, moves review
+out of Ensemble) and a hard teardown-blocking plugin (deadlock risk);
+`/**` classifier-bypass edit-deny was rejected as a production gate.
 
 ## Standing frictions (live-proven, survived by design)
 
@@ -109,9 +147,13 @@ changed-file set.
 
 ## Sources and credits
 
-- **Council** (github.com/chaseai-yt/council) — convergent validation;
-  plan-review, review log, and claim-check adopted in rev 4.
+- **Council** (github.com/chaseai-yt/council, MIT, Copyright (c) 2026 Chase
+  AI) — convergent validation in rev 4 (plan-review, review log, claim
+  checks); in rev 6 its pure gate functions are vendored verbatim in
+  `scripts/council_core.py` (commit e254e9c) and its mechanisms adapted in
+  `scripts/gate.py` / `scripts/oc_review.py`. See `THIRD-PARTY-NOTICES.md`.
 - **qa-armada** — area slicing + known-fixed ledger adopted in rev 5; the
   skill (CodingKit) was retired 2026-12-19 after the port.
-- **OpenCode Ensemble** (github.com/hueyexe/opencode-ensemble) — the team
-  substrate; its permission and lifecycle quirks are documented above.
+- **OpenCode Ensemble** (github.com/hueyexe/opencode-ensemble, MIT) — the team
+  substrate (npm dependency, not vendored); its permission and lifecycle
+  quirks are documented above.

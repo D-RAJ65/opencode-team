@@ -35,6 +35,6 @@
     }
   },
   "plugins": [
-    "@hueyexe/opencode-ensemble@latest"
+    "@hueyexe/opencode-ensemble@0.23.0"
   ]
 }

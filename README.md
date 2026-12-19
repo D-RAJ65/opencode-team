@@ -1,16 +1,26 @@
 # opencode-team
 
 Two-model peer-review team on OpenCode Ensemble: a DeepSeek builder, a Kimi
-reviewer, a Kimi deep pass, and a GLM tie-breaker — with joint sign-off,
-seat-identity gates, content digests, bounded review rounds, and a
-persistent audit log. Two cheap models laced together beat one bigger brain.
+reviewer, a Kimi deep pass, and a GLM tie-breaker / cold inspector — with
+joint sign-off, seat-identity gates, git-derived snapshots, a vendored
+Council gate core, a sandboxed formal reviewer lane, bounded review rounds,
+and a persistent audit log.
 
 - **Operating protocol:** `skill/peer-review/SKILL.md`
 - **Why it is shaped this way:** `DECISIONS.md`
-- **Install on a machine:** `./install.sh` (symlinks into `~/.config/opencode`;
-  `--copy` for plain copies). Configs are diff-checked, never overwritten —
-  `config/` holds sanitized reference copies, so your live configs will
-  legitimately differ (personal permission entries).
+- **Third-party credits:** `THIRD-PARTY-NOTICES.md`
+- **Install on a machine:** `./install.sh` (symlinks into `~/.config/opencode`
+  and `~/.local/bin`; `--copy` for plain copies). Configs are diff-checked,
+  never overwritten — `config/` holds sanitized reference copies.
+
+## Prerequisites
+
+- OpenCode v2 (`opencode --version`) and the Ensemble plugin:
+  `opencode plugin add @hueyexe/opencode-ensemble@0.23.0`
+- Provider credentials in OpenCode for the seats you use (DeepSeek via
+  OpenRouter; Kimi coding plan; GLM via OpenRouter)
+- `python3` 3.10+ for the gate scripts; `bubblewrap` (`bwrap`) for the
+  sandboxed formal reviewer lane (Linux)
 
 ## Slash commands
 
@@ -18,16 +28,29 @@ persistent audit log. Two cheap models laced together beat one bigger brain.
 |---|---|
 | `/team <task>` | Build with peer review — builder implements, reviewer verifies, both sign off |
 | `/team-review <scope>` | Review-only pass on existing work |
-| `/team-sweep <repo>` | Codebase-wide bug hunt (the qa-armada mission) |
+| `/team-sweep <repo>` | Codebase-wide bug hunt (area slicing + known-fixed ledger) |
+
+## Gate tooling
+
+- `oc-team-gate snapshot|verify|validate|approve|check` — git-derived
+  snapshot with pre/post equality, Council-schema verdict validation, plan
+  approval bound to plan SHA-256. Vendor core: `scripts/council_core.py`
+  (Council, MIT — see `THIRD-PARTY-NOTICES.md`).
+- `oc-team-review` (`scripts/oc_review.py`) — sandboxed formal reviewer lane:
+  `bwrap` read-only repo + isolated XDG + locked-down profile +
+  `opencode --standalone run --format json`, validated and identity-checked.
+- `tests/test_gate.py` — contract tests; CI in `.github/workflows/validate.yml`.
+- `skill/peer-review/references/eval-scenarios.md` — planted-defect pressure
+  tests to run on our models after protocol changes.
 
 ## Seats
 
 | Seat | Model | Cost profile |
 |---|---|---|
-| Builder | DeepSeek v4.1 Flash (OpenRouter, fp8) | ~free, unlimited |
+| Builder | DeepSeek v4.1 Flash 1214 (OpenRouter, fp8) | ~free, unlimited |
 | Pair reviewer | Kimi `kimi-for-coding` (Kimi coding plan) | prepaid, in the loop |
-| Deep pass | Kimi K3.1 Pro (plan) | prepaid, rare, high-stakes |
-| Tie-break | GLM 5.4 (OpenRouter, fp8) | ~$0.50/invocation, splits only |
+| Deep pass | Kimi K3.1 Pro (plan) | prepaid, rare, high-stakes advisory/binding |
+| Tie-break + cold final inspector | GLM 5.4 (OpenRouter, fp8) | ~$0.50–0.65/run, splits + high-stakes inspection |
 
 Model IDs are evergreen — resolved from `ensemble.json` at runtime, never
 hard-coded in the protocol.

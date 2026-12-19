@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — sync opencode-team into ~/.config/opencode on this machine.
+# install.sh — sync opencode-team into ~/.config/opencode + ~/.local/bin on this machine.
 # Default: symlinks (the repo is the live source of truth — edit here, it's live).
 # --copy: plain copies (for hosts where symlinks are unwanted).
 # Configs (ensemble.json / opencode.json) are machine-specific: this script
@@ -8,6 +8,7 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
 OC="$HOME/.config/opencode"
+BIN="$HOME/.local/bin"
 MODE="${1:---link}"
 
 place() { # place <src> <dst>
@@ -28,11 +29,15 @@ place "$REPO/skill/peer-review"       "$OC/skills/peer-review"
 place "$REPO/command/team.md"         "$OC/command/team.md"
 place "$REPO/command/team-review.md"  "$OC/command/team-review.md"
 place "$REPO/command/team-sweep.md"   "$OC/command/team-sweep.md"
-for a in reviewer kimi-reviewer glm-tiebreaker; do
+for a in reviewer strict-reviewer kimi-reviewer glm-tiebreaker; do
   place "$REPO/agents/$a.md" "$OC/agents/$a.md"
 done
+place "$REPO/scripts/gate.py"         "$BIN/oc-team-gate"
+place "$REPO/scripts/oc_review.py"    "$BIN/oc-team-review"
+chmod +x "$REPO/scripts/gate.py" "$REPO/scripts/oc_review.py" 2>/dev/null || true
 
-echo "Synced skill + commands + agents ($MODE)."
+echo "Synced skill + commands + agents + gate tools ($MODE)."
+echo "Prerequisites: OpenCode v2 + @hueyexe/opencode-ensemble@0.23.0, provider auths, bubblewrap (bwrap) for the sandboxed lane."
 echo "Config drift check (live vs repo config/):"
 for f in ensemble.json opencode.json; do
   if [ ! -f "$OC/$f" ]; then
