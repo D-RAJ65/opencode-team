@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.team-state-*.md
+.team-sweep/
+.peer-review-log.md
