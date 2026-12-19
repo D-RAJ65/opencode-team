@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+  "provider": {
+    "openrouter": {
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1214": {
+          "options": {
+            "provider": {
+              "order": [
+                "deepinfra",
+                "stepfun"
+              ],
+              "allow_fallbacks": false
+            }
+          }
+        },
+        "z-ai/glm-5.4": {
+          "options": {
+            "provider": {
+              "order": [
+                "baseten",
+                "primeintellect"
+              ],
+              "allow_fallbacks": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "permission": {
+    "external_directory": {
+      "~/.local/share/opencode/worktree/**": "allow"
+    }
+  },
+  "plugins": [
+    "@hueyexe/opencode-ensemble@latest"
+  ]
+}

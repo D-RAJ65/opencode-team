@@ -1,0 +1,16 @@
+{
+  "dashboardPort": 4747,
+  "dashboardHost": "127.0.0.1",
+  "defaultModel": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+  "modelPool": [
+    "openrouter/deepseek/deepseek-v4.1-flash-1214",
+    "kimi-code-plan-global/kimi-for-coding"
+  ],
+  "modelsByAgent": {
+    "kimi-reviewer": "kimi-code-plan-global/k3.1-pro",
+    "glm-tiebreaker": "openrouter/z-ai/glm-5.4"
+  },
+  "modelAssignment": "default",
+  "promptForModels": false,
+  "mergeOnCleanup": true
+}
