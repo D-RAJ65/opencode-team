@@ -11,7 +11,7 @@ the system is shaped the way it is. The operating protocol is
 | Lead | openrouter/deepseek-v4.1-flash-1214 | Session default; the lead coordinates, never authors |
 | Builder | openrouter/deepseek-v4.1-flash-1214 | Heaviest token burn — ~free, unlimited, no mid-run halts |
 | Pair reviewer | kimi-code-plan-global/kimi-for-coding | Kimi coding plan, prepaid — the plan's default agentic coding model, fast enough for the in-loop review rounds |
-| Deep pass | kimi-code-plan-global/k3.1-pro | The thinker — full deliberation, correct at a rare seat; too slow in the loop (live-proven: it was the long pole of every run) |
+| Deep pass | kimi-code-plan-global/k3.1-pro | The thinker — full deliberation, correct at a rare seat. Slowest per step (typical 11–21s step, 3–7.5s first-token wait; long pole in setup-review-v2 at 505s to final report vs 295s/327s; second of four in equivalence-check and fewest reasoning tokens). Kept on-demand only: deep/BINDING seat, spawned at hand-off for BINDING passes so its slow cold read overlaps the pair |
 | Tie-break | openrouter/z-ai/glm-5.4 | Third vendor, maximum decorrelation exactly where independence matters; ~$0.50/invocation |
 
 The z.ai basic legacy plan left the team on 2026-12-19: its 5-hour token

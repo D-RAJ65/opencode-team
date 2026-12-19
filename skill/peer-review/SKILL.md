@@ -324,8 +324,10 @@ Two escalation seats beyond the pair, each invoked through the lead:
 
 **Kimi deep reviewer** (`agent: "kimi-reviewer"`) joins when: (1) the user
 explicitly asks; (2) a seat requests it; or (3) the lead judges the stakes —
-money paths, auth, production fixes, irreversible operations. Invoke AFTER
-the pair's independent reviews and their exchange.
+money paths, auth, production fixes, irreversible operations. For BINDING
+passes spawn K3.1 at hand-off alongside the pair reviewer so its slow cold
+read overlaps the pair's work; for ADVISORY invoke after the pair's
+independent reviews and exchange.
 
 | Mode | Trigger | Effect |
 |---|---|---|
